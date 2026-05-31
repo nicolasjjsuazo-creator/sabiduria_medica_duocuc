@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Encuestas y Datos - Mis Casos</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Estilos Generales y Tipografía */
+        body { 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            padding: 40px 20px; 
+            background-color: #eef2f6; 
+            color: #334155;
+        }
+        
+        .container { 
+            max-width: 700px; 
+            margin: 0 auto; 
+            background: #ffffff; 
+            padding: 30px 40px; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+        }
+        
+        h2 { color: #0f172a; text-align: center; font-weight: 700; margin-bottom: 25px; }
+        h3 { color: #1e293b; font-size: 18px; font-weight: 600; line-height: 1.4; margin-bottom: 20px; }
+        
+        .header-image { text-align: center; margin-bottom: 30px; }
+        .header-image img { max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+
+        /* Barra de progreso moderna */
+        #progress-bar { 
+            width: 100%; 
+            height: 8px; 
+            background-color: #e2e8f0; 
+            border-radius: 10px; 
+            overflow: hidden; 
+            margin-bottom: 30px; 
+        }
+        #progress { 
+            height: 100%; 
+            width: 0%; 
+            background-color: #3b82f6; 
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            border-radius: 10px;
+        }
+
+        /* Animaciones suaves para las vistas */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .view { display: none; }
+        .view.active { display: block; animation: fadeIn 0.4s ease-out forwards; }
+
+        .question-module { display: none; }
+        .question-module.active { display: block; animation: fadeIn 0.4s ease-out forwards; }
+        
+        /* Botones estilizados */
+        .btn-group { display: flex; gap: 12px; margin-top: 25px; }
+        
+        .btn { 
+            background-color: #3b82f6; 
+            color: white; 
+            padding: 12px 20px; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            font-weight: 600;
+            flex: 1; 
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(59, 130, 246, 0.2);
+        }
+        .btn:hover { background-color: #2563eb; transform: translateY(-1px); box-shadow: 0 6px 8px rgba(59, 130, 246, 0.3); }
+        
+        .btn-prev { background-color: #f1f5f9; color: #475569; box-shadow: none; }
+        .btn-prev:hover { background-color: #e2e8f0; color: #1e293b; box-shadow: none; }
+        
+        .btn-full { width: 100%; margin-top: 20px; }
+
+        .menu-grid { display: flex; flex-direction: column; gap: 15px; }
+        
+        /* Opciones de respuesta tipo "Tarjetas" */
+        #survey-form label { 
+            display: flex; 
+            align-items: center;
+            margin-bottom: 12px; 
+            cursor: pointer; 
+            padding: 15px 20px;
+            background-color: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        #survey-form label:hover {
+            background-color: #f0fdf4;
+            border-color: #86efac;
+        }
+        #survey-form input[type="radio"] {
+            margin-right: 15px;
+            transform: scale(1.3);
+            accent-color: #10b981;
+        }
+        
+        /* Campo de texto (Edad) */
+        input[type="number"] { 
+            width: 100%; 
+            padding: 15px; 
+            margin-top: 10px; 
+            margin-bottom: 20px; 
+            border: 2px solid #e2e8f0; 
+            border-radius: 10px; 
+            box-sizing: border-box; 
+            font-size: 16px; 
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        /* Dashboard de Datos Mejorado */
+        .dashboard-grid { display: flex; flex-direction: column; gap: 25px; margin-top: 30px; }
+        
+        .chart-container { 
+            background: #ffffff; 
+            padding: 25px; 
+            border-radius: 12px; 
+            border: 1px solid #e2e8f0; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02); 
+        }
+        
+        .kpi-container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;}
+        
+        .stat-box { 
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); 
+            color: white; 
+            padding: 20px; 
+            border-radius: 12px; 
+            text-align: center; 
+            font-size: 15px; 
+            font-weight: 500; 
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+        }
+        .stat-box.green-box { 
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%); 
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+        }
+        .stat-box span { font-size: 36px; display: block; margin-top: 10px; font-weight: 700; }
+        
+        .summary-box { 
+            background: #f0f9ff; 
+            padding: 25px; 
+            border-radius: 12px; 
+            border-left: 6px solid #0ea5e9; 
+            margin-top: 20px; 
+        }
+        .summary-box ul { padding-left: 20px; margin: 15px 0 0 0; }
+        .summary-box li { margin-bottom: 12px; color: #334155; line-height: 1.6; font-size: 15px; }
+        
+        /* Responsive design para móviles */
+        @media (max-width: 600px) {
+            body { padding: 20px 10px; }
+            .container { padding: 25px 20px; }
+            .kpi-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-image">
+        <img src="info.png" alt="Información general" id="header-img">
+    </div>
+
+    <div class="view active" id="view-menu">
+        <h2>Panel Principal</h2>
+        <div class="menu-grid">
+            <button class="btn btn-full" onclick="showView('view-encuesta')">Hacer Encuesta</button>
+            <button class="btn btn-full" onclick="showView('view-datos')" style="background-color: #10b981; box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);">Ver Datos en Tiempo Real</button>
+        </div>
+    </div>
+
+    <div class="view" id="view-encuesta">
+        <h2>Progreso de la encuesta</h2>
+        <div id="progress-bar">
+            <div id="progress"></div>
+        </div>
+
+        <form id="survey-form">
+            <div class="question-module active" id="module-1">
+                <h3>1. ¿Qué edad tiene?</h3>
+                <label style="background: none; border: none; padding: 0; margin-bottom: 0;">Edad (Años): </label>
+                <input type="number" name="q1" placeholder="Ingrese su edad" min="1" max="120">
+                <button type="button" class="btn btn-full btn-next">Siguiente</button>
+            </div>
+            <div class="question-module" id="module-2">
+                <h3>2. ¿Cuál es su género?</h3>
+                <label><input type="radio" name="q2" value="femenino"> Femenino</label>
+                <label><input type="radio" name="q2" value="masculino"> Masculino</label>
+                <label><input type="radio" name="q2" value="otro"> Otro</label>
+                <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Siguiente</button></div>
+            </div>
+            <div class="question-module" id="module-3">
+                <h3>3. ¿Considera que esta app le será de ayuda a usted o a algún familiar?</h3>
+                <label><input type="radio" name="q3" value="si"> Sí</label>
+                <label><input type="radio" name="q3" value="no"> No</label>
+                <label><input type="radio" name="q3" value="tal_vez"> Tal vez</label>
+                <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Siguiente</button></div>
+            </div>
+            <div class="question-module" id="module-4">
+                <h3>4. ¿La información le pareció útil para la vida diaria?</h3>
+                <label><input type="radio" name="q4" value="si"> Sí</label>
+                <label><input type="radio" name="q4" value="no"> No</label>
+                <label><input type="radio" name="q4" value="tal_vez"> Tal vez</label>
+                <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Siguiente</button></div>
+            </div>
+            <div class="question-module" id="module-5">
+                <h3>5. En una escala del 1 al 5, ¿qué tan probable es que recomiendes esta aplicación?</h3>
+                <label><input type="radio" name="q5" value="1"> 1 (Nada probable)</label>
+                <label><input type="radio" name="q5" value="2"> 2 (Poco probable)</label>
+                <label><input type="radio" name="q5" value="3"> 3 (Neutral)</label>
+                <label><input type="radio" name="q5" value="4"> 4 (Probable)</label>
+                <label><input type="radio" name="q5" value="5"> 5 (Muy probable)</label>
+                <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Siguiente</button></div>
+            </div>
+            <div class="question-module" id="module-6">
+                <h3>6. ¿Qué tan accesible consideras la plataforma para adultos mayores?</h3>
+                <label><input type="radio" name="q6" value="1"> 1 (Nada accesible)</label>
+                <label><input type="radio" name="q6" value="2"> 2 (Poco accesible)</label>
+                <label><input type="radio" name="q6" value="3"> 3 (Neutral)</label>
+                <label><input type="radio" name="q6" value="4"> 4 (Accesible)</label>
+                <label><input type="radio" name="q6" value="5"> 5 (Muy accesible)</label>
+                <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Siguiente</button></div>
+            </div>
+            <div class="question-module" id="module-7">
+                <h3>7. ¿Es clara, comprensible y logró entender la información presentada en la imagen/infografía?</h3>
+                <label><input type="radio" name="q7" value="si"> Sí</label>
+                <label><input type="radio" name="q7" value="no"> No</label>
+                <label><input type="radio" name="q7" value="tal_vez"> Tal vez</label>
+                <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Siguiente</button></div>
+            </div>
+            <div class="question-module" id="module-8">
+                <h3>8. ¿La disposición visual ayuda a entender los datos?</h3>
+                <label><input type="radio" name="q8" value="si"> Sí</label>
+                <label><input type="radio" name="q8" value="no"> No</label>
+                <label><input type="radio" name="q8" value="tal_vez"> Tal vez</label>
+                <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Siguiente</button></div>
+            </div>
+            <div class="question-module" id="module-9">
+                <h3>9. ¿Considera que están bien los beneficios presentes en la imagen?</h3>
+                <label><input type="radio" name="q9" value="si"> Sí</label>
+                <label><input type="radio" name="q9" value="no"> No</label>
+                <label><input type="radio" name="q9" value="tal_vez"> Tal vez</label>
+                <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Siguiente</button></div>
+            </div>
+            <div class="question-module" id="module-10">
+                <h3>10. ¿Crees que esta app ayudaría a no creer en información falsa?</h3>
+                <label><input type="radio" name="q10" value="si"> Sí</label>
+                <label><input type="radio" name="q10" value="no"> No</label>
+                <label><input type="radio" name="q10" value="tal_vez"> Tal vez</label>
+                <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Siguiente</button></div>
+            </div>
+            <div class="question-module" id="module-11">
+                <h3>11. ¿Confiarías en la información que entrega esta IA, considerando que está especializada en medicina?</h3>
+                <label><input type="radio" name="q11" value="si"> Sí</label>
+                <label><input type="radio" name="q11" value="no"> No</label>
+                <label><input type="radio" name="q11" value="tal_vez"> Tal vez</label>
+                <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Finalizar y Enviar</button></div>
+            </div>
+            <div class="question-module" id="module-12">
+                <h3 style="text-align: center; font-size: 22px;">¡Muchas gracias por su colaboración!</h3>
+                <p id="status-message" style="text-align: center; font-size: 16px; margin-top: 15px;">Procesando tus respuestas de forma segura...</p>
+                <button type="button" class="btn btn-full" onclick="showView('view-menu')" style="display: none; margin-top: 30px;" id="btn-home">Volver al panel principal</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="view" id="view-datos">
+        <h2>Dashboard Analítico</h2>
+        
+        <div class="kpi-container">
+            <div class="stat-box">Total Respuestas<span id="total-respuestas">0</span></div>
+            <div class="stat-box green-box">Edad Promedio<span id="promedio-edad">0 años</span></div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="chart-container">
+                <h3 style="text-align: center; font-size: 15px;">1. Distribución de Edades</h3>
+                <canvas id="chart-q1"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 style="text-align: center; font-size: 15px;">2. Género de los encuestados</h3>
+                <canvas id="chart-q2"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 style="text-align: center; font-size: 15px;">3. ¿Será de ayuda para usted o un familiar?</h3>
+                <canvas id="chart-q3"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 style="text-align: center; font-size: 15px;">4. ¿Información útil para la vida diaria?</h3>
+                <canvas id="chart-q4"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 style="text-align: center; font-size: 15px;">5. Escala de recomendación de la App (1 al 5)</h3>
+                <canvas id="chart-q5"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 style="text-align: center; font-size: 15px;">6. Accesibilidad para adultos mayores (1 al 5)</h3>
+                <canvas id="chart-q6"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 style="text-align: center; font-size: 15px;">7. ¿Es clara la información de la infografía?</h3>
+                <canvas id="chart-q7"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 style="text-align: center; font-size: 15px;">8. ¿La disposición visual ayuda a entender?</h3>
+                <canvas id="chart-q8"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 style="text-align: center; font-size: 15px;">9. ¿Están bien los beneficios en la imagen?</h3>
+                <canvas id="chart-q9"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 style="text-align: center; font-size: 15px;">10. ¿Ayudaría a no creer en información falsa?</h3>
+                <canvas id="chart-q10"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 style="text-align: center; font-size: 15px;">11. ¿Confiarías en esta IA especializada en medicina?</h3>
+                <canvas id="chart-q11"></canvas>
+            </div>
+
+            <div class="summary-box">
+                <h3 style="margin-top: 0; color: #0f172a;">Resumen Estadístico Global</h3>
+                <p style="margin: 0; font-size: 14px; color: #475569;">Basado en las respuestas procesadas automáticamente en tiempo real:</p>
+                <ul>
+                    <li><strong>Índice de Utilidad Obtenido:</strong> El <span id="sum-utilidad" style="font-weight:700; color:#10b981;">0%</span> de los participantes considera útil la información diaria.</li>
+                    <li><strong>Apoyo Contra la Infodemia:</strong> Un <span id="sum-fake" style="font-weight:700; color:#3b82f6;">0%</span> cree firmemente que la App mitiga la información falsa.</li>
+                    <li><strong>Nivel de Confianza en IA Médica:</strong> El <span id="sum-confianza" style="font-weight:700; color:#8b5cf6;">0%</span> declara confiar en la especialización de la IA.</li>
+                </ul>
+            </div>
+        </div>
+
+        <button class="btn btn-prev btn-full" onclick="showView('view-menu')" style="margin-top: 30px; margin-bottom: 10px;">Volver al panel principal</button>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp, onSnapshot } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyC8pwEKK8wattpG5eV66c96Qw94PWeaGI0",
+        authDomain: "encuesta-salud-83418.firebaseapp.com",
+        projectId: "encuesta-salud-83418",
+        storageBucket: "encuesta-salud-83418.firebasestorage.app",
+        messagingSenderId: "518245145637",
+        appId: "1:518245145637:web:e2d4aee395ec530ca033cc"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // --- LÓGICA DE NAVEGACIÓN DE ENCUESTA ---
+    let currentModule = 1;
+    const totalModules = 11; 
+    const responses = {};
+
+    window.showView = function(viewId) {
+        document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
+        document.getElementById(viewId).classList.add('active');
+        if(viewId !== 'view-encuesta') { resetSurvey(); }
+    };
+
+    function resetSurvey() {
+        document.querySelectorAll('.question-module').forEach(mod => mod.classList.remove('active'));
+        document.getElementById('module-1').classList.add('active');
+        currentModule = 1;
+        updateProgress();
+        document.querySelectorAll('input[type="radio"]').forEach(input => input.checked = false);
+        document.querySelectorAll('input[type="number"]').forEach(input => input.value = "");
+        for (let key in responses) delete responses[key];
+        document.getElementById('btn-home').style.display = "none";
+        document.getElementById('status-message').innerText = "Guardando tus respuestas de forma segura...";
+        document.getElementById('status-message').style.color = "#475569";
+    }
+
+    document.querySelectorAll('input').forEach(input => {
+        input.addEventListener('change', (e) => { responses[e.target.name] = e.target.value; });
+        input.addEventListener('input', (e) => { responses[e.target.name] = e.target.value; });
+    });
+
+    function updateProgress() {
+        const progressPercentage = ((currentModule - 1) / totalModules) * 100;
+        document.getElementById('progress').style.width = `${progressPercentage}%`;
+    }
+
+    function nextModule() {
+        document.getElementById(`module-${currentModule}`).classList.remove('active');
+        currentModule++;
+        document.getElementById(`module-${currentModule}`).classList.add('active');
+        updateProgress();
+        if (currentModule > totalModules) { submitData(); }
+    }
+
+    function prevModule() {
+        document.getElementById(`module-${currentModule}`).classList.remove('active');
+        currentModule--;
+        document.getElementById(`module-${currentModule}`).classList.add('active');
+        updateProgress();
+    }
+
+    document.querySelectorAll('.btn-next').forEach(btn => btn.addEventListener('click', nextModule));
+    document.querySelectorAll('.btn-prev').forEach(btn => btn.addEventListener('click', prevModule));
+
+    async function submitData() {
+        try {
+            await addDoc(collection(db, "respuestas_encuesta"), { ...responses, fecha: serverTimestamp() });
+            document.getElementById('status-message').innerText = "Tus respuestas han sido registradas exitosamente.";
+            document.getElementById('status-message').style.color = "#10b981";
+            document.getElementById('btn-home').style.display = "inline-block";
+        } catch (e) {
+            console.error(e);
+            document.getElementById('status-message').innerText = "Hubo un error al guardar los datos.";
+            document.getElementById('status-message').style.color = "#ef4444";
+            document.getElementById('btn-home').style.display = "inline-block";
+        }
+    }
+
+    // --- ESCUCHA EN TIEMPO REAL Y GENERACIÓN DE LOS 11 GRÁFICOS ---
+    
+    // Objeto para almacenar las instancias de gráficos y poder destruirlos/actualizarlos
+    const charts = {};
+
+    onSnapshot(collection(db, "respuestas_encuesta"), (snapshot) => {
+        let total = snapshot.size;
+        document.getElementById('total-respuestas').innerText = total;
+
+        // Inicializar todas las estructuras de conteo
+        let edades = [];
+        let r_edad = { "Menor 18": 0, "19-30": 0, "31-50": 0, "51-65": 0, "65+": 0 };
+        let c_q2 = { femenino: 0, masculino: 0, otro: 0 };
+        let c_q3 = { si: 0, no: 0, tal_vez: 0 };
+        let c_q4 = { si: 0, no: 0, tal_vez: 0 };
+        let c_q5 = { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0 };
+        let c_q6 = { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0 };
+        let c_q7 = { si: 0, no: 0, tal_vez: 0 };
+        let c_q8 = { si: 0, no: 0, tal_vez: 0 };
+        let c_q9 = { si: 0, no: 0, tal_vez: 0 };
+        let c_q10 = { si: 0, no: 0, tal_vez: 0 };
+        let c_q11 = { si: 0, no: 0, tal_vez: 0 };
+
+        // Recorrer los documentos de la base de datos
+        snapshot.forEach((doc) => {
+            let data = doc.data();
+            
+            // Q1: Edad
+            if (data.q1) {
+                let age = parseInt(data.q1);
+                if (!isNaN(age)) {
+                    edades.push(age);
+                    if (age < 18) r_edad["Menor 18"]++;
+                    else if (age <= 30) r_edad["19-30"]++;
+                    else if (age <= 50) r_edad["31-50"]++;
+                    else if (age <= 65) r_edad["51-65"]++;
+                    else r_edad["65+"]++;
+                }
+            }
+            // Mapeo del resto de preguntas
+            if (data.q2 && c_q2[data.q2] !== undefined) c_q2[data.q2]++;
+            if (data.q3 && c_q3[data.q3] !== undefined) c_q3[data.q3]++;
+            if (data.q4 && c_q4[data.q4] !== undefined) c_q4[data.q4]++;
+            if (data.q5 && c_q5[data.q5] !== undefined) c_q5[data.q5]++;
+            if (data.q6 && c_q6[data.q6] !== undefined) c_q6[data.q6]++;
+            if (data.q7 && c_q7[data.q7] !== undefined) c_q7[data.q7]++;
+            if (data.q8 && c_q8[data.q8] !== undefined) c_q8[data.q8]++;
+            if (data.q9 && c_q9[data.q9] !== undefined) c_q9[data.q9]++;
+            if (data.q10 && c_q10[data.q10] !== undefined) c_q10[data.q10]++;
+            if (data.q11 && c_q11[data.q11] !== undefined) c_q11[data.q11]++;
+        });
+
+        // Calcular edad promedio
+        let promedioEdad = edades.length > 0 ? (edades.reduce((a, b) => a + b, 0) / edades.length).toFixed(1) : 0;
+        document.getElementById('promedio-edad').innerText = `${promedioEdad} años`;
+
+        // Calcular porcentajes para el Resumen Final
+        if (total > 0) {
+            document.getElementById('sum-utilidad').innerText = ((c_q4.si / total) * 100).toFixed(1) + "%";
+            document.getElementById('sum-fake').innerText = ((c_q10.si / total) * 100).toFixed(1) + "%";
+            document.getElementById('sum-confianza').innerText = ((c_q11.si / total) * 100).toFixed(1) + "%";
+        }
+
+        // --- RENDERIZADO / ACTUALIZACIÓN DE LOS 11 GRÁFICOS ---
+        
+        renderChart('chart-q1', 'bar', ['Menor 18', '19-30', '31-50', '51-65', '65+'], Object.values(r_edad), '#3b82f6');
+        renderChart('chart-q2', 'doughnut', ['Femenino', 'Masculino', 'Otro'], Object.values(c_q2), ['#ec4899', '#3b82f6', '#f59e0b']);
+        renderChart('chart-q3', 'pie', ['Sí', 'No', 'Tal vez'], [c_q3.si, c_q3.no, c_q3.tal_vez], ['#10b981', '#ef4444', '#8b5cf6']);
+        renderChart('chart-q4', 'pie', ['Sí', 'No', 'Tal vez'], [c_q4.si, c_q4.no, c_q4.tal_vez], ['#10b981', '#ef4444', '#8b5cf6']);
+        renderChart('chart-q5', 'bar', ['1', '2', '3', '4', '5'], Object.values(c_q5), '#10b981');
+        renderChart('chart-q6', 'bar', ['1', '2', '3', '4', '5'], Object.values(c_q6), '#f59e0b');
+        renderChart('chart-q7', 'pie', ['Sí', 'No', 'Tal vez'], [c_q7.si, c_q7.no, c_q7.tal_vez], ['#3b82f6', '#ef4444', '#f59e0b']);
+        renderChart('chart-q8', 'pie', ['Sí', 'No', 'Tal vez'], [c_q8.si, c_q8.no, c_q8.tal_vez], ['#3b82f6', '#ef4444', '#f59e0b']);
+        renderChart('chart-q9', 'pie', ['Sí', 'No', 'Tal vez'], [c_q9.si, c_q9.no, c_q9.tal_vez], ['#3b82f6', '#ef4444', '#f59e0b']);
+        renderChart('chart-q10', 'pie', ['Sí', 'No', 'Tal vez'], [c_q10.si, c_q10.no, c_q10.tal_vez], ['#10b981', '#ef4444', '#8b5cf6']);
+        renderChart('chart-q11', 'pie', ['Sí', 'No', 'Tal vez'], [c_q11.si, c_q11.no, c_q11.tal_vez], ['#0ea5e9', '#f43f5e', '#d946ef']);
+    });
+
+    // Función auxiliar para crear o actualizar un gráfico sin duplicarse
+    function renderChart(canvasId, type, labels, data, colors) {
+        const ctx = document.getElementById(canvasId);
+        if (!ctx) return;
+
+        if (charts[canvasId]) {
+            charts[canvasId].data.datasets[0].data = data;
+            charts[canvasId].update();
+        } else {
+            charts[canvasId] = new Chart(ctx, {
+                type: type,
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Respuestas',
+                        data: data,
+                        backgroundColor: colors
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: type !== 'bar' } }
+                }
+            });
+        }
+    }
+</script>
+</body>
+</html>
