@@ -273,7 +273,7 @@
             transition: all 0.2s ease;
         }
         #survey-form label:hover { background-color: #f0fdf4; border-color: #86efac; }
-        #survey-form input[type="radio"] { margin-right: 15px; transform: scale(1.3); accent-color: #10b981; }
+        #survey-form input[type="radio"], #survey-form input[type="checkbox"] { margin-right: 15px; transform: scale(1.3); accent-color: #10b981; }
         
         input[type="number"] { 
             width: 100%; 
@@ -309,11 +309,9 @@
 </head>
 <body>
 
-    <!-- HEADER -->
     <header class="site-header">
         <a class="duoc-logo" href="#">
             <div class="duoc-logo-icon">
-                <!-- Heartbeat / medical icon -->
                 <svg viewBox="0 0 24 24" fill="white">
                     <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                 </svg>
@@ -322,11 +320,8 @@
         </a>
     </header>
 
-    <!-- ===== PANTALLA DE INICIO (nuevo diseño) ===== -->
     <div class="main-content" id="home-screen">
         <div class="menu-card">
-
-            <!-- Deco: barras estadísticas arriba derecha -->
             <div class="deco-top-right">
                 <svg width="90" height="80" viewBox="0 0 90 80" fill="none">
                     <rect x="0"  y="45" width="18" height="35" rx="3" fill="#3a7d3c"/>
@@ -335,28 +330,20 @@
                     <rect x="72" y="0"  width="18" height="80" rx="3" fill="#3a7d3c"/>
                 </svg>
             </div>
-
-            <!-- Deco: media luna + cruz abajo izquierda -->
             <div class="deco-bottom-left">
                 <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
                     <circle cx="10" cy="90" r="70" fill="#3a7d3c"/>
-                    <!-- Cruz médica -->
                     <rect x="30" y="20" width="12" height="36" rx="2" fill="white"/>
                     <rect x="18" y="32" width="36" height="12" rx="2" fill="white"/>
                 </svg>
             </div>
-
-            <!-- Deco: estetoscopio abajo derecha -->
             <div class="deco-bottom-right">
                 <svg width="90" height="80" viewBox="0 0 90 80" fill="none" stroke="#3a7d3c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-                    <!-- estetoscopio simplificado -->
                     <path d="M15 10 C15 10, 10 30, 10 42 C10 56 22 64 36 60 C50 56 56 44 56 30"/>
                     <circle cx="56" cy="26" r="8" stroke="#3a7d3c" stroke-width="4" fill="none"/>
                     <path d="M64 26 Q80 26 80 12"/>
                     <circle cx="80" cy="10" r="4" fill="#3a7d3c"/>
-                    <!-- cabezal -->
                     <ellipse cx="10" cy="44" rx="8" ry="5" fill="#3a7d3c" stroke="none"/>
-                    <!-- auriculares -->
                     <circle cx="8"  cy="9"  r="5" fill="none" stroke="#3a7d3c" stroke-width="3"/>
                     <circle cx="22" cy="9"  r="5" fill="none" stroke="#3a7d3c" stroke-width="3"/>
                     <line x1="8" y1="14" x2="8" y2="22" stroke="#3a7d3c" stroke-width="3"/>
@@ -365,10 +352,8 @@
                 </svg>
             </div>
 
-            <!-- Botones centrales -->
             <div class="menu-buttons">
                 <button class="menu-btn" onclick="showSurveyView()">
-                    <!-- clipboard icon -->
                     <svg viewBox="0 0 24 24">
                         <rect x="9" y="2" width="6" height="4" rx="1" ry="1"/>
                         <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
@@ -377,9 +362,7 @@
                     </svg>
                     Iniciar encuesta
                 </button>
-
                 <button class="menu-btn" onclick="showDatosView()">
-                    <!-- bar-chart icon -->
                     <svg viewBox="0 0 24 24">
                         <line x1="18" y1="20" x2="18" y2="10"/>
                         <line x1="12" y1="20" x2="12" y2="4"/>
@@ -389,16 +372,13 @@
                     Ver estadísticas
                 </button>
             </div>
-
         </div>
     </div>
 
-    <!-- FOOTER (solo visible en home) -->
     <footer class="site-footer" id="home-footer">
         <span>DUOC UC</span> | © 2024. All rights reserved.
     </footer>
 
-    <!-- ===== VISTA ENCUESTA ===== -->
     <div class="app-wrapper" id="wrapper-encuesta">
         <div class="container">
             <div class="header-image">
@@ -425,15 +405,16 @@
                     </div>
                     <div class="question-module" id="module-3">
                         <h3>3. ¿Considera que esta app le será de ayuda a usted o a algún familiar?</h3>
-                        <label><input type="radio" name="q3" value="si"> Sí</label>
-                        <label><input type="radio" name="q3" value="no"> No</label>
-                        <label><input type="radio" name="q3" value="tal_vez"> Tal vez</label>
+                        <label><input type="radio" name="q3" value="si_mi"> Sí considero útil para mí</label>
+                        <label><input type="radio" name="q3" value="si_familiar"> Sí considero que es útil para un familiar</label>
+                        <label><input type="radio" name="q3" value="ambos"> Me resultaría de ayuda para un familiar y para mí</label>
+                        <label><input type="radio" name="q3" value="no_util"> No creo que sea útil</label>
                         <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Siguiente</button></div>
                     </div>
                     <div class="question-module" id="module-4">
-                        <h3>4. ¿La información le pareció útil para la vida diaria?</h3>
-                        <label><input type="radio" name="q4" value="si"> Sí</label>
-                        <label><input type="radio" name="q4" value="no"> No</label>
+                        <h3>4. ¿La aplicación le pareció útil para la vida diaria?</h3>
+                        <label><input type="radio" name="q4" value="si_serviria"> Sí me serviría para la vida diaria</label>
+                        <label><input type="radio" name="q4" value="no_serviria"> No me serviría</label>
                         <label><input type="radio" name="q4" value="tal_vez"> Tal vez</label>
                         <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Siguiente</button></div>
                     </div>
@@ -477,28 +458,46 @@
                         <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Siguiente</button></div>
                     </div>
                     <div class="question-module" id="module-10">
-                        <h3>10. ¿Crees que esta app ayudaría a no creer en información falsa?</h3>
-                        <label><input type="radio" name="q10" value="si"> Sí</label>
-                        <label><input type="radio" name="q10" value="no"> No</label>
-                        <label><input type="radio" name="q10" value="tal_vez"> Tal vez</label>
+                        <h3>10. ¿Qué beneficios le interesó? (Puede seleccionar más de una opción)</h3>
+                        <label><input type="checkbox" name="q10" value="confianza"> Confianza total</label>
+                        <label><input type="checkbox" name="q10" value="lenguaje"> Lenguaje simple</label>
+                        <label><input type="checkbox" name="q10" value="facil"> Fácil de usar</label>
+                        <label><input type="checkbox" name="q10" value="actualizaciones"> Actualizaciones diarias</label>
+                        <label><input type="checkbox" name="q10" value="todas"> Todas las anteriores</label>
                         <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Siguiente</button></div>
                     </div>
                     <div class="question-module" id="module-11">
-                        <h3>11. ¿Confiarías en la información que entrega esta IA, considerando que está especializada en medicina?</h3>
-                        <label><input type="radio" name="q11" value="si"> Sí</label>
-                        <label><input type="radio" name="q11" value="no"> No</label>
-                        <label><input type="radio" name="q11" value="tal_vez"> Tal vez</label>
+                        <h3>11. ¿Qué funciones utilizarías? (Puede seleccionar más de una opción)</h3>
+                        <label><input type="checkbox" name="q11" value="asistente"> Asistente de IA</label>
+                        <label><input type="checkbox" name="q11" value="semaforo"> Verificador de semáforo para información</label>
+                        <label><input type="checkbox" name="q11" value="dudas"> Dudas comunes</label>
+                        <label><input type="checkbox" name="q11" value="busqueda"> Búsqueda por voz y escritura</label>
+                        <label><input type="checkbox" name="q11" value="todas"> Todas las anteriores</label>
                         <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Siguiente</button></div>
                     </div>
                     <div class="question-module" id="module-12">
-                        <h3>12. ¿Qué integrante de nuestro equipo te invitó a responder esta encuesta?</h3>
-                        <label><input type="radio" name="q12" value="nicolas_jara"> Nicolás Jara</label>
-                        <label><input type="radio" name="q12" value="felipe_hualquil"> Felipe Hualquil</label>
-                        <label><input type="radio" name="q12" value="felipe_acuna"> Felipe Acuña</label>
-                        <label><input type="radio" name="q12" value="martin_flores"> Martín Flores</label>
-                        <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Finalizar y Enviar</button></div>
+                        <h3>12. ¿Crees que esta app ayudaría a no creer en información falsa?</h3>
+                        <label><input type="radio" name="q12" value="si"> Sí</label>
+                        <label><input type="radio" name="q12" value="no"> No</label>
+                        <label><input type="radio" name="q12" value="tal_vez"> Tal vez</label>
+                        <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Siguiente</button></div>
                     </div>
                     <div class="question-module" id="module-13">
+                        <h3>13. ¿Confiarías en la información que entrega esta IA, considerando que está especializada en medicina?</h3>
+                        <label><input type="radio" name="q13" value="si"> Sí</label>
+                        <label><input type="radio" name="q13" value="no"> No</label>
+                        <label><input type="radio" name="q13" value="tal_vez"> Tal vez</label>
+                        <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Siguiente</button></div>
+                    </div>
+                    <div class="question-module" id="module-14">
+                        <h3>14. ¿Qué integrante de nuestro equipo te invitó a responder esta encuesta?</h3>
+                        <label><input type="radio" name="q14" value="nicolas_jara"> Nicolás Jara</label>
+                        <label><input type="radio" name="q14" value="felipe_hualquil"> Felipe Hualquil</label>
+                        <label><input type="radio" name="q14" value="felipe_acuna"> Felipe Acuña</label>
+                        <label><input type="radio" name="q14" value="martin_flores"> Martín Flores</label>
+                        <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Finalizar y Enviar</button></div>
+                    </div>
+                    <div class="question-module" id="module-15">
                         <h3 style="text-align: center; font-size: 22px;">¡Muchas gracias por su colaboración!</h3>
                         <p id="status-message" style="text-align: center; font-size: 16px; margin-top: 15px;">Procesando tus respuestas de forma segura...</p>
                         <button type="button" class="btn btn-full" onclick="goHome()" style="display: none; margin-top: 30px;" id="btn-home">Volver al panel principal</button>
@@ -508,7 +507,6 @@
         </div>
     </div>
 
-    <!-- ===== VISTA DATOS ===== -->
     <div class="app-wrapper" id="wrapper-datos">
         <div class="container">
             <h2>Dashboard Analítico</h2>
@@ -522,21 +520,23 @@
                 <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">1. Distribución de Edades</h3><canvas id="chart-q1"></canvas></div>
                 <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">2. Género de los encuestados</h3><canvas id="chart-q2"></canvas></div>
                 <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">3. ¿Será de ayuda para usted o un familiar?</h3><canvas id="chart-q3"></canvas></div>
-                <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">4. ¿Información útil para la vida diaria?</h3><canvas id="chart-q4"></canvas></div>
+                <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">4. ¿Aplicación útil para la vida diaria?</h3><canvas id="chart-q4"></canvas></div>
                 <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">5. Escala de recomendación de la App (1 al 5)</h3><canvas id="chart-q5"></canvas></div>
                 <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">6. Accesibilidad para adultos mayores (1 al 5)</h3><canvas id="chart-q6"></canvas></div>
                 <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">7. ¿Es clara la información de la infografía?</h3><canvas id="chart-q7"></canvas></div>
                 <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">8. ¿La disposición visual ayuda a entender?</h3><canvas id="chart-q8"></canvas></div>
                 <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">9. ¿Están bien los beneficios en la imagen?</h3><canvas id="chart-q9"></canvas></div>
-                <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">10. ¿Ayudaría a no creer en información falsa?</h3><canvas id="chart-q10"></canvas></div>
-                <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">11. ¿Confiarías en esta IA especializada en medicina?</h3><canvas id="chart-q11"></canvas></div>
-                <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">12. Integrante que invitó a responder la encuesta</h3><canvas id="chart-q12"></canvas></div>
+                <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">10. ¿Qué beneficios le interesó?</h3><canvas id="chart-q10"></canvas></div>
+                <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">11. ¿Qué funciones utilizarías?</h3><canvas id="chart-q11"></canvas></div>
+                <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">12. ¿Ayudaría a no creer en información falsa?</h3><canvas id="chart-q12"></canvas></div>
+                <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">13. ¿Confiarías en esta IA especializada en medicina?</h3><canvas id="chart-q13"></canvas></div>
+                <div class="chart-container"><h3 style="text-align: center; font-size: 15px;">14. Integrante que invitó a responder la encuesta</h3><canvas id="chart-q14"></canvas></div>
 
                 <div class="summary-box">
                     <h3 style="margin-top: 0; color: #0f172a;">Resumen Estadístico Global</h3>
                     <p style="margin: 0; font-size: 14px; color: #475569;">Basado en las respuestas procesadas automáticamente en tiempo real:</p>
                     <ul>
-                        <li><strong>Índice de Utilidad Obtenido:</strong> El <span id="sum-utilidad" style="font-weight:700; color:#10b981;">0%</span> de los participantes considera útil la información diaria.</li>
+                        <li><strong>Índice de Utilidad Obtenido:</strong> El <span id="sum-utilidad" style="font-weight:700; color:#10b981;">0%</span> de los participantes considera útil la app diaria.</li>
                         <li><strong>Apoyo Contra la Infodemia:</strong> Un <span id="sum-fake" style="font-weight:700; color:#3b82f6;">0%</span> cree firmemente que la App mitiga la información falsa.</li>
                         <li><strong>Nivel de Confianza en IA Médica:</strong> El <span id="sum-confianza" style="font-weight:700; color:#8b5cf6;">0%</span> declara confiar en la especialización de la IA.</li>
                     </ul>
@@ -588,7 +588,7 @@
 
     // --- LÓGICA DE ENCUESTA ---
     let currentModule = 1;
-    const totalModules = 12;
+    const totalModules = 14; 
     const responses = {};
 
     function resetSurvey() {
@@ -596,7 +596,7 @@
         document.getElementById('module-1').classList.add('active');
         currentModule = 1;
         updateProgress();
-        document.querySelectorAll('input[type="radio"]').forEach(input => input.checked = false);
+        document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(input => input.checked = false);
         document.querySelectorAll('input[type="number"]').forEach(input => input.value = "");
         for (let key in responses) delete responses[key];
         document.getElementById('btn-home').style.display = "none";
@@ -605,8 +605,23 @@
     }
 
     document.querySelectorAll('input').forEach(input => {
-        input.addEventListener('change', (e) => { responses[e.target.name] = e.target.value; });
-        input.addEventListener('input', (e) => { responses[e.target.name] = e.target.value; });
+        input.addEventListener('change', (e) => { 
+            if (e.target.type === 'checkbox') {
+                if (!responses[e.target.name]) responses[e.target.name] = [];
+                if (e.target.checked) {
+                    responses[e.target.name].push(e.target.value);
+                } else {
+                    responses[e.target.name] = responses[e.target.name].filter(v => v !== e.target.value);
+                }
+            } else {
+                responses[e.target.name] = e.target.value; 
+            }
+        });
+        input.addEventListener('input', (e) => { 
+            if (e.target.type !== 'checkbox' && e.target.type !== 'radio') {
+                responses[e.target.name] = e.target.value; 
+            }
+        });
     });
 
     function updateProgress() {
@@ -656,16 +671,21 @@
         let edades = [];
         let r_edad = { "Menor 18": 0, "19-30": 0, "31-50": 0, "51-65": 0, "65+": 0 };
         let c_q2 = { femenino: 0, masculino: 0, otro: 0 };
-        let c_q3 = { si: 0, no: 0, tal_vez: 0 };
-        let c_q4 = { si: 0, no: 0, tal_vez: 0 };
+        
+        // ACTUALIZACIÓN DE ESTADÍSTICAS PREGUNTA 3 (Sin "Tal vez")
+        let c_q3 = { si_mi: 0, si_familiar: 0, ambos: 0, no_util: 0 };
+        
+        let c_q4 = { si_serviria: 0, no_serviria: 0, tal_vez: 0 };
         let c_q5 = { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0 };
         let c_q6 = { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0 };
         let c_q7 = { si: 0, no: 0, tal_vez: 0 };
         let c_q8 = { si: 0, no: 0, tal_vez: 0 };
         let c_q9 = { si: 0, no: 0, tal_vez: 0 };
-        let c_q10 = { si: 0, no: 0, tal_vez: 0 };
-        let c_q11 = { si: 0, no: 0, tal_vez: 0 };
-        let c_q12 = { nicolas_jara: 0, felipe_hualquil: 0, felipe_acuna: 0, martin_flores: 0 };
+        let c_q10 = { confianza: 0, lenguaje: 0, facil: 0, actualizaciones: 0, todas: 0 };
+        let c_q11 = { asistente: 0, semaforo: 0, dudas: 0, busqueda: 0, todas: 0 };
+        let c_q12 = { si: 0, no: 0, tal_vez: 0 };
+        let c_q13 = { si: 0, no: 0, tal_vez: 0 };
+        let c_q14 = { nicolas_jara: 0, felipe_hualquil: 0, felipe_acuna: 0, martin_flores: 0 };
 
         snapshot.forEach((doc) => {
             let data = doc.data();
@@ -688,32 +708,47 @@
             if (data.q7 && c_q7[data.q7] !== undefined) c_q7[data.q7]++;
             if (data.q8 && c_q8[data.q8] !== undefined) c_q8[data.q8]++;
             if (data.q9 && c_q9[data.q9] !== undefined) c_q9[data.q9]++;
-            if (data.q10 && c_q10[data.q10] !== undefined) c_q10[data.q10]++;
-            if (data.q11 && c_q11[data.q11] !== undefined) c_q11[data.q11]++;
+            
+            if (data.q10) {
+                let arr = Array.isArray(data.q10) ? data.q10 : [data.q10];
+                arr.forEach(val => { if (c_q10[val] !== undefined) c_q10[val]++; });
+            }
+            if (data.q11) {
+                let arr = Array.isArray(data.q11) ? data.q11 : [data.q11];
+                arr.forEach(val => { if (c_q11[val] !== undefined) c_q11[val]++; });
+            }
+
             if (data.q12 && c_q12[data.q12] !== undefined) c_q12[data.q12]++;
+            if (data.q13 && c_q13[data.q13] !== undefined) c_q13[data.q13]++;
+            if (data.q14 && c_q14[data.q14] !== undefined) c_q14[data.q14]++;
         });
 
         let promedioEdad = edades.length > 0 ? (edades.reduce((a, b) => a + b, 0) / edades.length).toFixed(1) : 0;
         document.getElementById('promedio-edad').innerText = `${promedioEdad} años`;
 
         if (total > 0) {
-            document.getElementById('sum-utilidad').innerText = ((c_q4.si / total) * 100).toFixed(1) + "%";
-            document.getElementById('sum-fake').innerText = ((c_q10.si / total) * 100).toFixed(1) + "%";
-            document.getElementById('sum-confianza').innerText = ((c_q11.si / total) * 100).toFixed(1) + "%";
+            document.getElementById('sum-utilidad').innerText = ((c_q4.si_serviria / total) * 100).toFixed(1) + "%";
+            document.getElementById('sum-fake').innerText = ((c_q12.si / total) * 100).toFixed(1) + "%";
+            document.getElementById('sum-confianza').innerText = ((c_q13.si / total) * 100).toFixed(1) + "%";
         }
 
         renderChart('chart-q1', 'bar', ['Menor 18', '19-30', '31-50', '51-65', '65+'], Object.values(r_edad), '#3b82f6');
         renderChart('chart-q2', 'doughnut', ['Femenino', 'Masculino', 'Otro'], Object.values(c_q2), ['#ec4899', '#3b82f6', '#f59e0b']);
-        renderChart('chart-q3', 'pie', ['Sí', 'No', 'Tal vez'], [c_q3.si, c_q3.no, c_q3.tal_vez], ['#10b981', '#ef4444', '#8b5cf6']);
-        renderChart('chart-q4', 'pie', ['Sí', 'No', 'Tal vez'], [c_q4.si, c_q4.no, c_q4.tal_vez], ['#10b981', '#ef4444', '#8b5cf6']);
+        
+        // ACTUALIZACIÓN RENDER GRÁFICO PREGUNTA 3
+        renderChart('chart-q3', 'pie', ['Útil p/ mí', 'Útil p/ familiar', 'Para ambos', 'No útil'], Object.values(c_q3), ['#10b981', '#3b82f6', '#f59e0b', '#ef4444']);
+        
+        renderChart('chart-q4', 'pie', ['Sí me serviría', 'No me serviría', 'Tal vez'], [c_q4.si_serviria, c_q4.no_serviria, c_q4.tal_vez], ['#10b981', '#ef4444', '#8b5cf6']);
         renderChart('chart-q5', 'bar', ['1', '2', '3', '4', '5'], Object.values(c_q5), '#10b981');
         renderChart('chart-q6', 'bar', ['1', '2', '3', '4', '5'], Object.values(c_q6), '#f59e0b');
         renderChart('chart-q7', 'pie', ['Sí', 'No', 'Tal vez'], [c_q7.si, c_q7.no, c_q7.tal_vez], ['#3b82f6', '#ef4444', '#f59e0b']);
         renderChart('chart-q8', 'pie', ['Sí', 'No', 'Tal vez'], [c_q8.si, c_q8.no, c_q8.tal_vez], ['#3b82f6', '#ef4444', '#f59e0b']);
         renderChart('chart-q9', 'pie', ['Sí', 'No', 'Tal vez'], [c_q9.si, c_q9.no, c_q9.tal_vez], ['#3b82f6', '#ef4444', '#f59e0b']);
-        renderChart('chart-q10', 'pie', ['Sí', 'No', 'Tal vez'], [c_q10.si, c_q10.no, c_q10.tal_vez], ['#10b981', '#ef4444', '#8b5cf6']);
-        renderChart('chart-q11', 'pie', ['Sí', 'No', 'Tal vez'], [c_q11.si, c_q11.no, c_q11.tal_vez], ['#0ea5e9', '#f43f5e', '#d946ef']);
-        renderChart('chart-q12', 'pie', ['Nicolás Jara', 'Felipe Hualquil', 'Felipe Acuña', 'Martín Flores'], [c_q12.nicolas_jara, c_q12.felipe_hualquil, c_q12.felipe_acuna, c_q12.martin_flores], ['#3b82f6', '#10b981', '#f59e0b', '#ec4899']);
+        renderChart('chart-q10', 'bar', ['Confianza', 'Lenguaje', 'Fácil', 'Actualizaciones', 'Todas'], Object.values(c_q10), '#8b5cf6');
+        renderChart('chart-q11', 'bar', ['Asistente', 'Semáforo', 'Dudas', 'Búsqueda', 'Todas'], Object.values(c_q11), '#f59e0b');
+        renderChart('chart-q12', 'pie', ['Sí', 'No', 'Tal vez'], [c_q12.si, c_q12.no, c_q12.tal_vez], ['#10b981', '#ef4444', '#8b5cf6']);
+        renderChart('chart-q13', 'pie', ['Sí', 'No', 'Tal vez'], [c_q13.si, c_q13.no, c_q13.tal_vez], ['#0ea5e9', '#f43f5e', '#d946ef']);
+        renderChart('chart-q14', 'pie', ['Nicolás Jara', 'Felipe Hualquil', 'Felipe Acuña', 'Martín Flores'], [c_q14.nicolas_jara, c_q14.felipe_hualquil, c_q14.felipe_acuna, c_q14.martin_flores], ['#3b82f6', '#10b981', '#f59e0b', '#ec4899']);
     });
 
     function renderChart(canvasId, type, labels, data, colors) {
