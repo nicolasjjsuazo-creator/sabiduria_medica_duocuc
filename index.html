@@ -278,9 +278,17 @@
                 <label><input type="radio" name="q11" value="si"> Sí</label>
                 <label><input type="radio" name="q11" value="no"> No</label>
                 <label><input type="radio" name="q11" value="tal_vez"> Tal vez</label>
-                <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Finalizar y Enviar</button></div>
+                <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Siguiente</button></div>
             </div>
             <div class="question-module" id="module-12">
+                <h3>12. ¿Qué integrante de nuestro equipo te invitó a responder esta encuesta?</h3>
+                <label><input type="radio" name="q12" value="nicolas_jara"> Nicolás Jara</label>
+                <label><input type="radio" name="q12" value="felipe_hualquil"> Felipe Hualquil</label>
+                <label><input type="radio" name="q12" value="felipe_acuna"> Felipe Acuña</label>
+                <label><input type="radio" name="q12" value="martin_flores"> Martín Flores</label>
+                <div class="btn-group"><button type="button" class="btn btn-prev">Atrás</button><button type="button" class="btn btn-next">Finalizar y Enviar</button></div>
+            </div>
+            <div class="question-module" id="module-13">
                 <h3 style="text-align: center; font-size: 22px;">¡Muchas gracias por su colaboración!</h3>
                 <p id="status-message" style="text-align: center; font-size: 16px; margin-top: 15px;">Procesando tus respuestas de forma segura...</p>
                 <button type="button" class="btn btn-full" onclick="showView('view-menu')" style="display: none; margin-top: 30px;" id="btn-home">Volver al panel principal</button>
@@ -341,6 +349,10 @@
                 <h3 style="text-align: center; font-size: 15px;">11. ¿Confiarías en esta IA especializada en medicina?</h3>
                 <canvas id="chart-q11"></canvas>
             </div>
+            <div class="chart-container">
+                <h3 style="text-align: center; font-size: 15px;">12. Integrante que invitó a responder la encuesta</h3>
+                <canvas id="chart-q12"></canvas>
+            </div>
 
             <div class="summary-box">
                 <h3 style="margin-top: 0; color: #0f172a;">Resumen Estadístico Global</h3>
@@ -375,7 +387,7 @@
 
     // --- LÓGICA DE NAVEGACIÓN DE ENCUESTA ---
     let currentModule = 1;
-    const totalModules = 11; 
+    const totalModules = 12; // Actualizado a 12 preguntas
     const responses = {};
 
     window.showView = function(viewId) {
@@ -439,16 +451,13 @@
         }
     }
 
-    // --- ESCUCHA EN TIEMPO REAL Y GENERACIÓN DE LOS 11 GRÁFICOS ---
-    
-    // Objeto para almacenar las instancias de gráficos y poder destruirlos/actualizarlos
+    // --- ESCUCHA EN TIEMPO REAL Y GENERACIÓN DE LOS GRÁFICOS ---
     const charts = {};
 
     onSnapshot(collection(db, "respuestas_encuesta"), (snapshot) => {
         let total = snapshot.size;
         document.getElementById('total-respuestas').innerText = total;
 
-        // Inicializar todas las estructuras de conteo
         let edades = [];
         let r_edad = { "Menor 18": 0, "19-30": 0, "31-50": 0, "51-65": 0, "65+": 0 };
         let c_q2 = { femenino: 0, masculino: 0, otro: 0 };
@@ -461,12 +470,12 @@
         let c_q9 = { si: 0, no: 0, tal_vez: 0 };
         let c_q10 = { si: 0, no: 0, tal_vez: 0 };
         let c_q11 = { si: 0, no: 0, tal_vez: 0 };
+        // Estructura de conteo para la pregunta 12
+        let c_q12 = { nicolas_jara: 0, felipe_hualquil: 0, felipe_acuna: 0, martin_flores: 0 };
 
-        // Recorrer los documentos de la base de datos
         snapshot.forEach((doc) => {
             let data = doc.data();
             
-            // Q1: Edad
             if (data.q1) {
                 let age = parseInt(data.q1);
                 if (!isNaN(age)) {
@@ -478,7 +487,6 @@
                     else r_edad["65+"]++;
                 }
             }
-            // Mapeo del resto de preguntas
             if (data.q2 && c_q2[data.q2] !== undefined) c_q2[data.q2]++;
             if (data.q3 && c_q3[data.q3] !== undefined) c_q3[data.q3]++;
             if (data.q4 && c_q4[data.q4] !== undefined) c_q4[data.q4]++;
@@ -489,21 +497,18 @@
             if (data.q9 && c_q9[data.q9] !== undefined) c_q9[data.q9]++;
             if (data.q10 && c_q10[data.q10] !== undefined) c_q10[data.q10]++;
             if (data.q11 && c_q11[data.q11] !== undefined) c_q11[data.q11]++;
+            if (data.q12 && c_q12[data.q12] !== undefined) c_q12[data.q12]++;
         });
 
-        // Calcular edad promedio
         let promedioEdad = edades.length > 0 ? (edades.reduce((a, b) => a + b, 0) / edades.length).toFixed(1) : 0;
         document.getElementById('promedio-edad').innerText = `${promedioEdad} años`;
 
-        // Calcular porcentajes para el Resumen Final
         if (total > 0) {
             document.getElementById('sum-utilidad').innerText = ((c_q4.si / total) * 100).toFixed(1) + "%";
             document.getElementById('sum-fake').innerText = ((c_q10.si / total) * 100).toFixed(1) + "%";
             document.getElementById('sum-confianza').innerText = ((c_q11.si / total) * 100).toFixed(1) + "%";
         }
 
-        // --- RENDERIZADO / ACTUALIZACIÓN DE LOS 11 GRÁFICOS ---
-        
         renderChart('chart-q1', 'bar', ['Menor 18', '19-30', '31-50', '51-65', '65+'], Object.values(r_edad), '#3b82f6');
         renderChart('chart-q2', 'doughnut', ['Femenino', 'Masculino', 'Otro'], Object.values(c_q2), ['#ec4899', '#3b82f6', '#f59e0b']);
         renderChart('chart-q3', 'pie', ['Sí', 'No', 'Tal vez'], [c_q3.si, c_q3.no, c_q3.tal_vez], ['#10b981', '#ef4444', '#8b5cf6']);
@@ -515,9 +520,10 @@
         renderChart('chart-q9', 'pie', ['Sí', 'No', 'Tal vez'], [c_q9.si, c_q9.no, c_q9.tal_vez], ['#3b82f6', '#ef4444', '#f59e0b']);
         renderChart('chart-q10', 'pie', ['Sí', 'No', 'Tal vez'], [c_q10.si, c_q10.no, c_q10.tal_vez], ['#10b981', '#ef4444', '#8b5cf6']);
         renderChart('chart-q11', 'pie', ['Sí', 'No', 'Tal vez'], [c_q11.si, c_q11.no, c_q11.tal_vez], ['#0ea5e9', '#f43f5e', '#d946ef']);
+        // Renderizado del gráfico de la pregunta 12
+        renderChart('chart-q12', 'pie', ['Nicolás Jara', 'Felipe Hualquil', 'Felipe Acuña', 'Martín Flores'], [c_q12.nicolas_jara, c_q12.felipe_hualquil, c_q12.felipe_acuna, c_q12.martin_flores], ['#3b82f6', '#10b981', '#f59e0b', '#ec4899']);
     });
 
-    // Función auxiliar para crear o actualizar un gráfico sin duplicarse
     function renderChart(canvasId, type, labels, data, colors) {
         const ctx = document.getElementById(canvasId);
         if (!ctx) return;
